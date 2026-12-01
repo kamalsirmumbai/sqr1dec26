@@ -1,0 +1,63 @@
+<html>
+	<head>
+		<title> Square Finder App </title>
+		<style>
+			* {
+				font-size: 60px;
+				text-align:center;
+			}
+			body {
+				background-color:lightyellow;
+			}
+		</style>
+	</head>
+	</body>
+		<h1> Square Finder App </h1>
+
+		<form onsubmit="show()">
+			<input type="number"
+				step="0.01"
+				id="num"
+				placeholder="Enter Number"
+			/>
+			<br/><br/>
+			<input type="submit"
+				value="Find Square"
+			/>
+		</form>
+		<h2 id="msg"></h2>
+
+		<script>
+			function show()
+			{
+				event.preventDefault();
+
+				let num = document.getElementById("num");
+				let msg = document.getElementById("msg");
+
+				if (num.value === "")
+				{
+					msg.textContent = "please enter number";
+					num.focus();
+					return;
+				}
+
+				let n = parseFloat(num.value);
+				let r = n ** 2;
+				let ans = "square of " + n + " is = " + r.toFixed(2);
+				msg.textContent = ans;
+
+			}
+		</script>
+	</body>
+</html>
+
+
+
+
+
+
+
+
+
+
